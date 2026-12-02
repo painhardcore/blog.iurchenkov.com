@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 322" class="s3-chart" style="display:block;width:100%;min-width:31rem;height:auto">
+<style>
+.s3-chart text { fill: var(--foreground, #282728); font-size: 15px; }
+.s3-chart .small { font-size: 13px; }
+.s3-chart .strong { font-weight: 700; }
+.s3-chart text.dim { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .grid { stroke: var(--muted, #e6e6e6); stroke-width: 1; }
+.s3-chart .reference { stroke: var(--muted-foreground, #5c6573); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.s3-chart .point { fill: var(--muted-foreground, #5c6573); fill-opacity: .55; }
+.s3-chart .accent, .s3-chart .accent text { fill: var(--accent, #006cac); }
+.s3-chart .neutral { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .median { stroke: var(--foreground, #282728); stroke-width: 2; fill: var(--background, #fff); }
+.s3-chart .median-accent { stroke: var(--accent, #006cac); stroke-width: 2.5; fill: var(--background, #fff); }
+.s3-chart .campaign { fill: var(--muted, #e6e6e6); fill-opacity: .45; }
+</style>
+<text x="8.00" y="23.00" class="strong" text-anchor="start">GET 64 KiB · ops/s</text>
+<line x1="90.00" y1="42.00" x2="90.00" y2="144.00" class="grid" />
+<text x="8.00" y="60.00" class="" text-anchor="start">MinIO</text>
+<rect x="90" y="49" width="77.80" height="12" rx="2" class="neutral" />
+<text x="300.00" y="60.00" class="strong" text-anchor="end">1,625</text>
+<text x="8.00" y="86.00" class="" text-anchor="start">Silo</text>
+<rect x="90" y="75" width="101.33" height="12" rx="2" class="accent" />
+<text x="300.00" y="86.00" class="strong" text-anchor="end">2,116</text>
+<text x="8.00" y="112.00" class="" text-anchor="start">RustFS</text>
+<rect x="90" y="101" width="152.84" height="12" rx="2" class="neutral" />
+<text x="300.00" y="112.00" class="strong" text-anchor="end">3,192</text>
+<text x="8.00" y="138.00" class="" text-anchor="start">Garage</text>
+<rect x="90" y="127" width="53.24" height="12" rx="2" class="neutral" />
+<text x="300.00" y="138.00" class="strong" text-anchor="end">1,112</text>
+<text x="330.00" y="23.00" class="strong" text-anchor="start">PUT 64 KiB · ops/s</text>
+<line x1="412.00" y1="42.00" x2="412.00" y2="144.00" class="grid" />
+<text x="330.00" y="60.00" class="" text-anchor="start">MinIO</text>
+<rect x="412" y="49" width="133.34" height="12" rx="2" class="neutral" />
+<text x="622.00" y="60.00" class="strong" text-anchor="end">633</text>
+<text x="330.00" y="86.00" class="" text-anchor="start">Silo</text>
+<rect x="412" y="75" width="130.68" height="12" rx="2" class="accent" />
+<text x="622.00" y="86.00" class="strong" text-anchor="end">620</text>
+<text x="330.00" y="112.00" class="" text-anchor="start">RustFS</text>
+<rect x="412" y="101" width="151.71" height="12" rx="2" class="neutral" />
+<text x="622.00" y="112.00" class="strong" text-anchor="end">720</text>
+<text x="330.00" y="138.00" class="" text-anchor="start">Garage</text>
+<rect x="412" y="127" width="80.71" height="12" rx="2" class="neutral" />
+<text x="622.00" y="138.00" class="strong" text-anchor="end">383</text>
+<text x="8.00" y="184.00" class="strong" text-anchor="start">GET 8 MiB · MiB/s</text>
+<line x1="90.00" y1="203.00" x2="90.00" y2="305.00" class="grid" />
+<text x="8.00" y="221.00" class="" text-anchor="start">MinIO</text>
+<rect x="90" y="210" width="154.46" height="12" rx="2" class="neutral" />
+<text x="300.00" y="221.00" class="strong" text-anchor="end">831</text>
+<text x="8.00" y="247.00" class="" text-anchor="start">Silo</text>
+<rect x="90" y="236" width="152.71" height="12" rx="2" class="accent" />
+<text x="300.00" y="247.00" class="strong" text-anchor="end">822</text>
+<text x="8.00" y="273.00" class="" text-anchor="start">RustFS</text>
+<rect x="90" y="262" width="94.98" height="12" rx="2" class="neutral" />
+<text x="300.00" y="273.00" class="strong" text-anchor="end">511</text>
+<text x="8.00" y="299.00" class="" text-anchor="start">Garage</text>
+<rect x="90" y="288" width="48.59" height="12" rx="2" class="neutral" />
+<text x="300.00" y="299.00" class="strong" text-anchor="end">261</text>
+<text x="330.00" y="184.00" class="strong" text-anchor="start">PUT 8 MiB · MiB/s</text>
+<line x1="412.00" y1="203.00" x2="412.00" y2="305.00" class="grid" />
+<text x="330.00" y="221.00" class="" text-anchor="start">MinIO</text>
+<rect x="412" y="210" width="146.71" height="12" rx="2" class="neutral" />
+<text x="622.00" y="221.00" class="strong" text-anchor="end">260</text>
+<text x="330.00" y="247.00" class="" text-anchor="start">Silo</text>
+<rect x="412" y="236" width="149.13" height="12" rx="2" class="accent" />
+<text x="622.00" y="247.00" class="strong" text-anchor="end">264</text>
+<text x="330.00" y="273.00" class="" text-anchor="start">RustFS</text>
+<rect x="412" y="262" width="104.06" height="12" rx="2" class="neutral" />
+<text x="622.00" y="273.00" class="strong" text-anchor="end">184</text>
+<text x="330.00" y="299.00" class="" text-anchor="start">Garage</text>
+<rect x="412" y="288" width="39.71" height="12" rx="2" class="neutral" />
+<text x="622.00" y="299.00" class="strong" text-anchor="end">70</text>
+</svg>

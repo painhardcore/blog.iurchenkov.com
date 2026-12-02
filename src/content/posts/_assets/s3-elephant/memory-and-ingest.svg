@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 161" class="s3-chart" style="display:block;width:100%;min-width:31rem;height:auto">
+<style>
+.s3-chart text { fill: var(--foreground, #282728); font-size: 15px; }
+.s3-chart .small { font-size: 13px; }
+.s3-chart .strong { font-weight: 700; }
+.s3-chart text.dim { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .grid { stroke: var(--muted, #e6e6e6); stroke-width: 1; }
+.s3-chart .reference { stroke: var(--muted-foreground, #5c6573); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.s3-chart .point { fill: var(--muted-foreground, #5c6573); fill-opacity: .55; }
+.s3-chart .accent, .s3-chart .accent text { fill: var(--accent, #006cac); }
+.s3-chart .neutral { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .median { stroke: var(--foreground, #282728); stroke-width: 2; fill: var(--background, #fff); }
+.s3-chart .median-accent { stroke: var(--accent, #006cac); stroke-width: 2.5; fill: var(--background, #fff); }
+.s3-chart .campaign { fill: var(--muted, #e6e6e6); fill-opacity: .45; }
+</style>
+<text x="8.00" y="23.00" class="strong" text-anchor="start">Idle after load · MiB</text>
+<line x1="90.00" y1="42.00" x2="90.00" y2="144.00" class="grid" />
+<text x="8.00" y="60.00" class="" text-anchor="start">MinIO</text>
+<rect x="90" y="49" width="147.08" height="12" rx="2" class="neutral" />
+<text x="300.00" y="60.00" class="strong" text-anchor="end">372.4</text>
+<text x="8.00" y="86.00" class="" text-anchor="start">Silo</text>
+<rect x="90" y="75" width="144.40" height="12" rx="2" class="accent" />
+<text x="300.00" y="86.00" class="strong" text-anchor="end">365.6</text>
+<text x="8.00" y="112.00" class="" text-anchor="start">RustFS</text>
+<rect x="90" y="101" width="69.41" height="12" rx="2" class="neutral" />
+<text x="300.00" y="112.00" class="strong" text-anchor="end">175.7</text>
+<text x="8.00" y="138.00" class="" text-anchor="start">Garage</text>
+<rect x="90" y="127" width="4.55" height="12" rx="2" class="neutral" />
+<text x="300.00" y="138.00" class="strong" text-anchor="end">11.5</text>
+<text x="330.00" y="23.00" class="strong" text-anchor="start">Sample ingest · MiB/s</text>
+<line x1="412.00" y1="42.00" x2="412.00" y2="144.00" class="grid" />
+<text x="330.00" y="60.00" class="" text-anchor="start">MinIO</text>
+<rect x="412" y="49" width="147.29" height="12" rx="2" class="neutral" />
+<text x="622.00" y="60.00" class="strong" text-anchor="end">163</text>
+<text x="330.00" y="86.00" class="" text-anchor="start">Silo</text>
+<rect x="412" y="75" width="143.61" height="12" rx="2" class="accent" />
+<text x="622.00" y="86.00" class="strong" text-anchor="end">159</text>
+<text x="330.00" y="112.00" class="" text-anchor="start">RustFS</text>
+<rect x="412" y="101" width="111.34" height="12" rx="2" class="neutral" />
+<text x="622.00" y="112.00" class="strong" text-anchor="end">123</text>
+<text x="330.00" y="138.00" class="" text-anchor="start">Garage</text>
+<rect x="412" y="127" width="53.59" height="12" rx="2" class="neutral" />
+<text x="622.00" y="138.00" class="strong" text-anchor="end">59</text>
+</svg>

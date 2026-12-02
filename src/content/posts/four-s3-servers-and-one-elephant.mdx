@@ -1,0 +1,177 @@
+---
+title: Four S3 servers walked into a VPS. One stayed.
+description: I tested four S3 servers for OpenMeme. RustFS led on small reads, Garage used the least memory, and I picked Silo.
+pubDatetime: 2026-12-02T15:00:00Z
+tags:
+  - benchmarks
+  - object-storage
+  - self-hosting
+draft: false
+ogImage: ./_assets/s3-elephant/elephant.jpg
+---
+
+import { Image } from "astro:assets";
+import Elephant from "./_assets/s3-elephant/elephant.jpg";
+import GetTailLatency from "./_assets/s3-elephant/get-tail-latency.svg";
+import MemoryAndIngest from "./_assets/s3-elephant/memory-and-ingest.svg";
+import ObjectSizes from "./_assets/s3-elephant/ObjectSizes.astro";
+import RoundChart from "./_assets/s3-elephant/silo-vs-minio.svg";
+import WarpThroughput from "./_assets/s3-elephant/warp-throughput.svg";
+
+In the parable of the blind men and the elephant, the man who feels the trunk describes a snake. The man at the leg describes a tree. The one holding the tail is sure it's a rope. You wouldn't buy an elephant on the strength of any one of those reports.
+
+I picked MinIO for [OpenMeme](https://openmeme.dev/) because I knew it and wanted to get the site running. When the maintainers archived the community repository, the image I'd built from source still served every thumbnail and video. I wanted a drop-in replacement that could keep the data, URLs, and dashboards. I tested Silo, RustFS, and Garage against MinIO. [MinIO repository](https://github.com/minio/minio)
+
+<figure>
+  <Image
+    src={Elephant}
+    alt="Three blindfolded engineers examine an elephant in a server room with a stethoscope, a tape measure, and what they think is a network cable."
+  />
+  <figcaption>We were able to rule out Ethernet.</figcaption>
+</figure>
+
+RustFS won the small-object read test. Garage idled on about 12 MiB after the tests. I picked Silo.
+
+## Table of contents
+
+## What OpenMeme asks of S3
+
+OpenMeme is a meme archive. Most of its objects were small WebP and JPEG files, but the largest was 344 MiB. Over one week, the store handled about 30,000 GETs, 20,000 HEADs, and 40,000 bucket health checks. The busiest five minutes averaged 21.7 requests per second. [OpenMeme](https://openmeme.dev/)
+
+<ObjectSizes />
+
+### What a replacement has to support
+
+- **Deployment.** One node with one drive, capped at one CPU and 1 GiB of RAM.
+- **Uploads and downloads.** Preserve `Content-Type` on upload, accept multipart uploads above 16 MiB, and support byte ranges on `GetObject`.
+- **Object checks and cleanup.** Return `NoSuchKey` when `HeadObject` looks up a missing key. Support recursive `ListObjectsV2` calls by prefix with `LastModified`. `DeleteObject` succeeds even if the key is already gone.
+- **Public media.** Caddy, my reverse proxy, reads `memes/public/` directly from the bucket without credentials. It needs `Content-Type`, `206` for range requests, and `304` for conditional reads. The `private/` prefix requires authentication. [Caddy reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
+- **Readiness and monitoring.** The app checks the bucket with `HeadBucket`, and the SDK looks up its region with `GetBucketLocation`. Docker probes `/minio/health/live`. The metrics collector, vmagent, scrapes `/minio/v2/metrics/cluster` in Prometheus format without credentials. [vmagent documentation](https://docs.victoriametrics.com/victoriametrics/vmagent/)
+
+## One CPU, four servers, 52 runs
+
+I used OpenMeme's production MinIO build as the baseline.
+
+| Project                                    | Tested container image                        |
+| ------------------------------------------ | --------------------------------------------- |
+| [MinIO](https://github.com/minio/minio)    | `openmeme-minio:RELEASE.2025-10-15T17-29-55Z` |
+| [Silo](https://github.com/pgsty/silo)      | `pgsty/silo:RELEASE.2026-11-12T00-00-00Z`     |
+| [RustFS](https://github.com/rustfs/rustfs) | `rustfs/rustfs:1.0.7`                         |
+| [Garage](https://garagehq.deuxfleurs.fr/)  | `dxflrs/garage:v2.6.0`                        |
+
+I ran one server at a time on a six-vCPU AMD EPYC VM with 15 GiB of RAM and one virtual disk formatted with ext4. Docker gave each container the production limits of one CPU and 1 GiB of memory. The load generator ran on separate cores and connected directly over loopback. [Docker resource limits](https://docs.docker.com/engine/containers/resource_constraints/)
+
+Before each run, I emptied the data directory and dropped the guest's page cache. I used `omb`, a small Go tool I wrote, to fill the bucket with 4,000 generated objects, check S3 compatibility, and replay the production request mix. The objects totaled just over 2 GiB and followed the production size distribution. `omb` used OpenMeme's S3 client library, `minio-go` v7.0.94. [MinIO Go SDK](https://github.com/minio/minio-go)
+
+The disk benchmark `fio` reported read speeds that pointed to caching outside the guest. Most server settings stayed at their defaults. Garage left `data_fsync` disabled, so the write results reflect different durability settings. [fio project](https://github.com/axboe/fio)
+
+In the replay, GET made up 59%, HEAD 38.5%, and LIST, range reads, and PUT the remaining 2.5%. I started at 50 requests per second, 2.3 times the production five-minute peak, then let 16 workers send the same mix flat out. Both tests recorded zero request errors.
+
+Warp is MinIO's command-line load tester for S3-compatible storage. With v1.8.2, I ran separate 45-second GET and PUT tests. Each test used 16 workers for 64 KiB objects or eight workers for 8 MiB objects. [Warp project](https://github.com/minio/warp)
+
+I ran the suite at two times of day to see how much performance varied on a shared VPS. Campaign 1 ran five rounds overnight, from 01:27 to 04:05 UTC. Campaign 2 ran eight more from 09:31 to 13:53 UTC. I rotated the server order in the first campaign. In the second, each server ran twice in each position.
+
+## How fast does a thumbnail arrive?
+
+At 50 requests per second, all four servers used about 11% of one CPU. The difference showed up in slow reads. Each dot marks the time by which 99% of a round's GETs finished, including time queued in the load generator.
+
+<figure>
+  <div
+    class="diagram-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="GET latency chart, scroll horizontally if needed"
+  >
+    <GetTailLatency
+      role="img"
+      aria-label="Median of 13 per-run GET p99 values at 50 requests per second. Silo 11.0 ms, MinIO 12.0 ms, RustFS 24.2 ms, Garage 46.7 ms. The Silo and MinIO ranges overlap."
+    />
+  </div>
+  <figcaption>
+    Lower is better. The outlined dot marks the median of the 13 rounds.
+  </figcaption>
+</figure>
+
+Garage's median GET took 41.6 ms in the replay. To see where it spent that time, I used `curl` to fetch the same 40 KiB object 100 times per round over one keep-alive connection. Across 1,300 requests, Garage's median time to the first byte was 0.67 ms. Its median time to finish was 41.05 ms. The other three finished in under 0.6 ms at the median. Garage picked up the phone and put me on hold. [curl timing options](https://curl.se/docs/manpage.html#-w)
+
+A repeatable 40 ms delay on small reads mattered for a site that serves thumbnails all day.
+
+## What happens with 16 workers going flat out?
+
+With 16 workers, Silo handled a median of 970 operations per second. RustFS managed 937, MinIO 872, and Garage 598.
+
+All four servers slowed by about 10% in the second campaign, so I compared Silo with MinIO within each round. Silo led in all 13 rounds by 7% to 17%, with a median lead of 11%.
+
+<figure id="s3-throughput-replay">
+  <RoundChart
+    role="img"
+    aria-label="A paired dot chart of MinIO and Silo throughput in the 16-worker test. Silo sustained 7 to 17 percent more operations per second in all 13 rounds, with a median gain of 11 percent."
+  />
+  <figcaption>
+    Each line joins the two rates from one round of the 16-worker test. The
+    percentage is Silo's lead over MinIO.
+  </figcaption>
+</figure>
+
+## The tape measure finds a different winner
+
+Warp gave RustFS the lead at 3,192 GETs per second on 64 KiB objects, nearly twice MinIO's rate. At 8 MiB, MinIO and Silo led the reads. Silo's 64 KiB PUT rate was 7% below MinIO's at the median of the paired rounds, with some rounds favoring Silo.
+
+<figure>
+  <div
+    class="diagram-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Warp charts, scroll horizontally if needed"
+  >
+    <WarpThroughput
+      role="img"
+      aria-label="Median Warp throughput in MinIO, Silo, RustFS, Garage order. 64 KiB GET: 1,625, 2,116, 3,192, and 1,112 operations per second. 64 KiB PUT: 633, 620, 720, and 383 operations per second. 8 MiB GET: 831, 822, 511, and 261 MiB per second. 8 MiB PUT: 260, 264, 184, and 70 MiB per second."
+    />
+  </div>
+  <figcaption>
+    Each panel starts at zero and has its own scale. Compare bar lengths within
+    a panel.
+  </figcaption>
+</figure>
+
+Garage idled on 11.5 MiB of anonymous memory after load, against about 370 MiB each for MinIO and Silo. It also listed 1,000 objects fastest in the 50-request replay. During the fill, Garage managed 59 MiB/s, against 159 for Silo and 163 for MinIO. I timed eight parallel uploads and kept the final `sync` inside the measurement to count the time spent flushing buffered writes. [Linux sync manual](https://man7.org/linux/man-pages/man1/sync.1.html)
+
+<figure>
+  <div
+    class="diagram-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Memory and ingest charts, scroll horizontally if needed"
+  >
+    <MemoryAndIngest
+      role="img"
+      aria-label="In MinIO, Silo, RustFS, Garage order. Idle anonymous memory after load: 372.4, 365.6, 175.7, and 11.5 MiB. Ingest throughput: 163, 159, 123, and 59 MiB per second."
+    />
+  </div>
+  <figcaption>
+    Memory shows each run's peak anonymous memory during the post-load idle
+    window, with the median across runs. It excludes filesystem cache.
+  </figcaption>
+</figure>
+
+## Can I keep the data, URLs, and dashboards?
+
+Using OpenMeme's Go SDK version, all four servers passed the core object checks, including a 344 MiB multipart upload and download with a matching checksum.
+
+| What OpenMeme needs                            | MinIO baseline | Silo                          | RustFS                                                   | Garage                                         |
+| ---------------------------------------------- | -------------- | ----------------------------- | -------------------------------------------------------- | ---------------------------------------------- |
+| Anonymous reads of `public/` in a mixed bucket | Works          | Works                         | Works                                                    | Needs a separate public bucket or an app proxy |
+| Existing MinIO data directory                  | Native         | Opened as-is in the rehearsal | Opened after an ownership change, support marked preview | Requires copying the objects                   |
+| Existing health check                          | Works          | Same endpoint                 | Same endpoint                                            | Different endpoint on the admin port           |
+| Existing Prometheus scrape                     | Works          | Same endpoint                 | Tested release pushes OTLP                               | Different endpoint and metric names            |
+
+For the rehearsal, I loaded 500 objects into MinIO and applied the production anonymous-read policy. Silo opened the same directory without changes. The replay recorded zero errors, the anonymous GET returned 200, and Silo exposed the health and metrics endpoints OpenMeme already used. Silo is a maintained MinIO fork. [Silo project](https://github.com/pgsty/silo)
+
+Silo gave me a way to swap the image and keep the data, URLs, and dashboards. The rehearsal proved that Silo could open MinIO's data. Before switching production, I'd take a snapshot so I'd have a known-good copy for rollback.
+
+If an old meme URL still serves the right thumbnail after the swap, I'll put away the stopwatch.
+
+---
+
+If you're looking for an affordable VPS, I've found "Hosting by Design" good value. I'd appreciate you using my affiliate link if you sign up. I may earn a commission. <a href="https://my.hostingby.design/aff.php?aff=1855" rel="sponsored">Hosting by Design affiliate link</a>

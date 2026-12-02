@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 282" class="s3-chart" style="display:block;width:100%;min-width:31rem;height:auto">
+<style>
+.s3-chart text { fill: var(--foreground, #282728); font-size: 15px; }
+.s3-chart .small { font-size: 13px; }
+.s3-chart .strong { font-weight: 700; }
+.s3-chart text.dim { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .grid { stroke: var(--muted, #e6e6e6); stroke-width: 1; }
+.s3-chart .reference { stroke: var(--muted-foreground, #5c6573); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.s3-chart .point { fill: var(--muted-foreground, #5c6573); fill-opacity: .55; }
+.s3-chart .accent, .s3-chart .accent text { fill: var(--accent, #006cac); }
+.s3-chart .neutral { fill: var(--muted-foreground, #5c6573); }
+.s3-chart .median { stroke: var(--foreground, #282728); stroke-width: 2; fill: var(--background, #fff); }
+.s3-chart .median-accent { stroke: var(--accent, #006cac); stroke-width: 2.5; fill: var(--background, #fff); }
+.s3-chart .campaign { fill: var(--muted, #e6e6e6); fill-opacity: .45; }
+</style>
+<text x="8.00" y="24.00" class="strong" text-anchor="start">GET p99 at 50 requests/sec</text>
+<circle cx="104.00" cy="49.00" r="3.2" class="point"></circle>
+<text x="114.00" y="54.00" class="small dim" text-anchor="start">One round</text>
+<circle cx="229.00" cy="49.00" r="5" class="median"></circle>
+<text x="240.00" y="54.00" class="small dim" text-anchor="start">Median across rounds</text>
+<line x1="96.00" y1="69.00" x2="96.00" y2="249.00" class="grid" />
+<text x="96.00" y="271.00" class="small dim" text-anchor="middle">0</text>
+<line x1="182.00" y1="69.00" x2="182.00" y2="249.00" class="grid" />
+<text x="182.00" y="271.00" class="small dim" text-anchor="middle">10</text>
+<line x1="268.00" y1="69.00" x2="268.00" y2="249.00" class="grid" />
+<text x="268.00" y="271.00" class="small dim" text-anchor="middle">20</text>
+<line x1="354.00" y1="69.00" x2="354.00" y2="249.00" class="grid" />
+<text x="354.00" y="271.00" class="small dim" text-anchor="middle">30</text>
+<line x1="440.00" y1="69.00" x2="440.00" y2="249.00" class="grid" />
+<text x="440.00" y="271.00" class="small dim" text-anchor="middle">40</text>
+<line x1="526.00" y1="69.00" x2="526.00" y2="249.00" class="grid" />
+<text x="526.00" y="271.00" class="small dim" text-anchor="middle">50</text>
+<text x="625.00" y="271.00" class="small dim" text-anchor="end">ms</text>
+<text x="8.00" y="98.00" class="" text-anchor="start">MinIO</text>
+<circle cx="196.01" cy="93.00" r="3.4" class="point"><title>MinIO, round 1: 11.63 ms</title></circle>
+<circle cx="199.00" cy="93.00" r="3.4" class="point"><title>MinIO, round 10: 11.98 ms</title></circle>
+<circle cx="199.91" cy="98.00" r="3.4" class="point"><title>MinIO, round 11: 12.08 ms</title></circle>
+<circle cx="204.27" cy="88.00" r="3.4" class="point"><title>MinIO, round 12: 12.59 ms</title></circle>
+<circle cx="199.60" cy="104.00" r="3.4" class="point"><title>MinIO, round 13: 12.05 ms</title></circle>
+<circle cx="193.15" cy="87.00" r="3.4" class="point"><title>MinIO, round 2: 11.30 ms</title></circle>
+<circle cx="185.09" cy="99.00" r="3.4" class="point"><title>MinIO, round 3: 10.36 ms</title></circle>
+<circle cx="184.60" cy="81.00" r="3.4" class="point"><title>MinIO, round 4: 10.30 ms</title></circle>
+<circle cx="183.69" cy="105.00" r="3.4" class="point"><title>MinIO, round 5: 10.20 ms</title></circle>
+<circle cx="189.16" cy="96.00" r="3.4" class="point"><title>MinIO, round 6: 10.83 ms</title></circle>
+<circle cx="203.65" cy="90.00" r="3.4" class="point"><title>MinIO, round 7: 12.52 ms</title></circle>
+<circle cx="204.75" cy="102.00" r="3.4" class="point"><title>MinIO, round 8: 12.64 ms</title></circle>
+<circle cx="210.45" cy="84.00" r="3.4" class="point"><title>MinIO, round 9: 13.31 ms</title></circle>
+<circle cx="199.00" cy="93.00" r="5.4" class="median"></circle>
+<text x="625.00" y="98.00" class="strong" text-anchor="end">12.0 ms</text>
+<text x="8.00" y="141.00" class="strong" text-anchor="start">Silo</text>
+<circle cx="185.49" cy="136.00" r="3.4" class="point"><title>Silo, round 1: 10.41 ms</title></circle>
+<circle cx="192.66" cy="136.00" r="3.4" class="point"><title>Silo, round 10: 11.24 ms</title></circle>
+<circle cx="195.08" cy="141.00" r="3.4" class="point"><title>Silo, round 11: 11.52 ms</title></circle>
+<circle cx="190.32" cy="131.00" r="3.4" class="point"><title>Silo, round 12: 10.97 ms</title></circle>
+<circle cx="191.59" cy="147.00" r="3.4" class="point"><title>Silo, round 13: 11.12 ms</title></circle>
+<circle cx="182.05" cy="130.00" r="3.4" class="point"><title>Silo, round 2: 10.01 ms</title></circle>
+<circle cx="184.91" cy="142.00" r="3.4" class="point"><title>Silo, round 3: 10.34 ms</title></circle>
+<circle cx="177.61" cy="124.00" r="3.4" class="point"><title>Silo, round 4: 9.49 ms</title></circle>
+<circle cx="190.38" cy="148.00" r="3.4" class="point"><title>Silo, round 5: 10.97 ms</title></circle>
+<circle cx="190.66" cy="139.00" r="3.4" class="point"><title>Silo, round 6: 11.01 ms</title></circle>
+<circle cx="201.40" cy="133.00" r="3.4" class="point"><title>Silo, round 7: 12.26 ms</title></circle>
+<circle cx="219.70" cy="145.00" r="3.4" class="point"><title>Silo, round 8: 14.38 ms</title></circle>
+<circle cx="192.83" cy="127.00" r="3.4" class="point"><title>Silo, round 9: 11.26 ms</title></circle>
+<circle cx="190.66" cy="136.00" r="5.4" class="median-accent"></circle>
+<text x="625.00" y="141.00" class="strong" text-anchor="end">11.0 ms</text>
+<text x="8.00" y="184.00" class="" text-anchor="start">RustFS</text>
+<circle cx="300.66" cy="179.00" r="3.4" class="point"><title>RustFS, round 1: 23.80 ms</title></circle>
+<circle cx="344.53" cy="179.00" r="3.4" class="point"><title>RustFS, round 10: 28.90 ms</title></circle>
+<circle cx="303.82" cy="184.00" r="3.4" class="point"><title>RustFS, round 11: 24.16 ms</title></circle>
+<circle cx="305.18" cy="174.00" r="3.4" class="point"><title>RustFS, round 12: 24.32 ms</title></circle>
+<circle cx="302.59" cy="190.00" r="3.4" class="point"><title>RustFS, round 13: 24.02 ms</title></circle>
+<circle cx="302.36" cy="173.00" r="3.4" class="point"><title>RustFS, round 2: 24.00 ms</title></circle>
+<circle cx="285.54" cy="185.00" r="3.4" class="point"><title>RustFS, round 3: 22.04 ms</title></circle>
+<circle cx="291.29" cy="167.00" r="3.4" class="point"><title>RustFS, round 4: 22.71 ms</title></circle>
+<circle cx="291.80" cy="191.00" r="3.4" class="point"><title>RustFS, round 5: 22.77 ms</title></circle>
+<circle cx="333.65" cy="182.00" r="3.4" class="point"><title>RustFS, round 6: 27.63 ms</title></circle>
+<circle cx="330.64" cy="176.00" r="3.4" class="point"><title>RustFS, round 7: 27.28 ms</title></circle>
+<circle cx="317.51" cy="188.00" r="3.4" class="point"><title>RustFS, round 8: 25.76 ms</title></circle>
+<circle cx="341.07" cy="170.00" r="3.4" class="point"><title>RustFS, round 9: 28.50 ms</title></circle>
+<circle cx="303.82" cy="179.00" r="5.4" class="median"></circle>
+<text x="625.00" y="184.00" class="strong" text-anchor="end">24.2 ms</text>
+<text x="8.00" y="227.00" class="" text-anchor="start">Garage</text>
+<circle cx="474.34" cy="222.00" r="3.4" class="point"><title>Garage, round 1: 43.99 ms</title></circle>
+<circle cx="497.77" cy="222.00" r="3.4" class="point"><title>Garage, round 10: 46.72 ms</title></circle>
+<circle cx="499.28" cy="227.00" r="3.4" class="point"><title>Garage, round 11: 46.89 ms</title></circle>
+<circle cx="510.58" cy="217.00" r="3.4" class="point"><title>Garage, round 12: 48.21 ms</title></circle>
+<circle cx="494.47" cy="233.00" r="3.4" class="point"><title>Garage, round 13: 46.33 ms</title></circle>
+<circle cx="480.76" cy="216.00" r="3.4" class="point"><title>Garage, round 2: 44.74 ms</title></circle>
+<circle cx="477.00" cy="228.00" r="3.4" class="point"><title>Garage, round 3: 44.30 ms</title></circle>
+<circle cx="478.85" cy="210.00" r="3.4" class="point"><title>Garage, round 4: 44.52 ms</title></circle>
+<circle cx="482.12" cy="234.00" r="3.4" class="point"><title>Garage, round 5: 44.90 ms</title></circle>
+<circle cx="500.44" cy="225.00" r="3.4" class="point"><title>Garage, round 6: 47.03 ms</title></circle>
+<circle cx="511.01" cy="219.00" r="3.4" class="point"><title>Garage, round 7: 48.26 ms</title></circle>
+<circle cx="506.66" cy="231.00" r="3.4" class="point"><title>Garage, round 8: 47.75 ms</title></circle>
+<circle cx="523.42" cy="213.00" r="3.4" class="point"><title>Garage, round 9: 49.70 ms</title></circle>
+<circle cx="497.77" cy="222.00" r="5.4" class="median"></circle>
+<text x="625.00" y="227.00" class="strong" text-anchor="end">46.7 ms</text>
+</svg>

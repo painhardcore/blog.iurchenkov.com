@@ -1,0 +1,88 @@
+---
+const buckets = [
+  { size: "Under 16 KiB", count: 5175 },
+  { size: "16–64 KiB", count: 27467 },
+  { size: "64–256 KiB", count: 11557 },
+  { size: "256 KiB–1 MiB", count: 976 },
+  { size: "1–4 MiB", count: 1226 },
+  { size: "4–16 MiB", count: 629 },
+  { size: "Over 16 MiB", count: 116 },
+];
+const total = buckets.reduce((sum, bucket) => sum + bucket.count, 0);
+const format = new Intl.NumberFormat("en-US");
+---
+
+<figure aria-labelledby="openmeme-object-sizes">
+  <div class="bucket-heading" id="openmeme-object-sizes">
+    <strong>Production objects by size</strong>
+    <span>{format.format(total)} objects</span>
+  </div>
+  <ul class="bucket-chart" role="list" aria-label="Object counts by size">
+    {
+      buckets.map(({ size, count }) => (
+        <li>
+          <span>{size}</span>
+          <span
+            aria-hidden="true"
+            class="bar"
+            style={`--share: ${(count / total) * 100}%`}
+          />
+          <span class="count">{format.format(count)}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <figcaption>
+    Nearly seven in ten objects were under 64 KiB. Videos and previews accounted
+    for most of the 14.5 GiB of stored data.
+  </figcaption>
+</figure>
+
+<style>
+  .bucket-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+  }
+
+  .bucket-heading span {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .bucket-chart {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    column-gap: clamp(0.5rem, 3vw, 1rem);
+    margin-block: 0.75rem;
+    padding: 0;
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .bucket-chart li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+    margin: 0;
+    padding: 0.25rem 0;
+  }
+
+  .bar {
+    height: 0.5rem;
+    border-radius: 0.125rem;
+    background: linear-gradient(
+      to right,
+      var(--accent) var(--share),
+      var(--muted) var(--share)
+    );
+  }
+
+  .count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
