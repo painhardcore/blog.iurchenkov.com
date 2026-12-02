@@ -29,19 +29,17 @@ const t = useTranslations(locale);
   <Breadcrumb />
 
   <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
-    {
-      page.data.length === 0 && (
-        <p>
-          No articles published yet. New notes will appear here and in the{" "}
-          <a class="text-accent underline underline-offset-4" href="/rss.xml">
-            RSS feed
-          </a>
-          .
-        </p>
-      )
-    }
+    {page.data.length === 0 && <p>
+      No articles published yet. New notes will appear here and in the{" "}
+      <a class="text-accent underline underline-offset-4" href="/rss.xml">
+        RSS feed
+      </a>
+      .
+    </p>}
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map(data => (
+        <Card {...data} />
+      ))}
     </ul>
   </Main>
 

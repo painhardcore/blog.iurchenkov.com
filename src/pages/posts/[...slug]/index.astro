@@ -143,14 +143,12 @@ const ogImage = ogImageUrl
         "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
       ]}
     >
-      {
-        cover &&
-          (typeof cover === "string" ? (
-            <img src={cover} alt={coverAlt ?? description} loading="eager" />
-          ) : (
-            <Image src={cover} alt={coverAlt ?? description} loading="eager" />
-          ))
-      }
+      {cover &&
+        (typeof cover === "string" ? (
+          <img src={cover} alt={coverAlt ?? description} loading="eager" />
+        ) : (
+          <Image src={cover} alt={coverAlt ?? description} loading="eager" />
+        ))}
       <Content />
     </article>
 
@@ -161,7 +159,9 @@ const ogImage = ogImageUrl
     <BackToTopButton />
 
     <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+      {tags.map(tag => (
+        <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />
+      ))}
     </ul>
 
     <ShareLinks />

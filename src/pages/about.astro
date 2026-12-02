@@ -29,7 +29,9 @@ const { Content } = await render(about);
   <Breadcrumb />
 
   <Main pageTitle={about.data.title} class="app-prose">
-    <div data-pagefind-body><Content /></div>
+    <div data-pagefind-body>
+      <Content />
+    </div>
   </Main>
 
   <Footer />

@@ -18,19 +18,15 @@ const format = new Intl.NumberFormat("en-US");
     <span>{format.format(total)} objects</span>
   </div>
   <ul class="bucket-chart" role="list" aria-label="Object counts by size">
-    {
-      buckets.map(({ size, count }) => (
-        <li>
-          <span>{size}</span>
-          <span
-            aria-hidden="true"
-            class="bar"
-            style={`--share: ${(count / total) * 100}%`}
-          />
-          <span class="count">{format.format(count)}</span>
-        </li>
-      ))
-    }
+    {buckets.map(({ size, count }) => <li>
+      <span>{size}</span>
+      <span
+        aria-hidden="true"
+        class="bar"
+        style={`--share: ${(count / total) * 100}%`}
+      />
+      <span class="count">{format.format(count)}</span>
+    </li>)}
   </ul>
   <figcaption>
     Nearly seven in ten objects were under 64 KiB. Videos and previews accounted

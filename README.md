@@ -6,7 +6,7 @@ using Astro 7, TypeScript, and Bun. Output is entirely static.
 
 ## Local development
 
-Use Bun **1.4.0**, matching `packageManager` and CI. No other package manager is needed.
+Use Bun **1.4.5**, matching `packageManager` and CI. No other package manager is needed.
 
 ```sh
 bun install --frozen-lockfile

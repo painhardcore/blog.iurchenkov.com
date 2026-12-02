@@ -23,13 +23,13 @@ const t = useTranslations(locale);
   <Breadcrumb />
 
   <Main pageTitle={t.pages.tagsTitle} pageDesc={t.pages.tagsDesc}>
-    {
-      tags.length === 0 && (
-        <p>Tags will appear with the first published articles.</p>
-      )
-    }
+    {tags.length === 0 && <p>
+      Tags will appear with the first published articles.
+    </p>}
     <ul class="flex flex-wrap gap-6">
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} />)}
+      {tags.map(({ tag, tagName }) => (
+        <Tag {tag} {tagName} />
+      ))}
     </ul>
   </Main>
 

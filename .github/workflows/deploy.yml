@@ -26,9 +26,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
       # ci-standard: except make-entry — Bun scripts are the project's shared check/build entry points.
       - name: Check, build, and upload static site
-        uses: withastro/action@v6.1.2
+        uses: withastro/action@v6.1.4
         with:
-          package-manager: bun@1.4.0
+          package-manager: bun@1.4.5
           out-dir: dist
           build-cmd: |
             git diff --exit-code -- bun.lock
